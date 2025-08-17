@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Kamu Mau Nggak Jadi hpp ku hubungan pasangan proses?</title>
+  <meta name="theme-color" content="#ff6b9a"/>
+  <style>
+    :root{
+      --bg: #fff5f8;
+      --pink:#ff6b9a;
+      --pink-dark:#e74f82;
+      --purple:#7a5af8;
+      --text:#2b2930;
+      --soft:#ffe0eb;
+      --gold:#ffcf33;
+      --shadow:0 10px 30px rgba(255, 107, 154, .3);
+    }
+    *{box-sizing:border-box;}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(60vmax 60vmax at -10% -10%, #ffeaf1 0%, transparent 60%),
+        radial-gradient(50vmax 50vmax at 110% 10%, #f7e5ff 0%, transparent 60%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    /* Star twinkles background */
+    .stars{position:fixed; inset:0; pointer-events:none; z-index:0}
+    .star{position:absolute; width:3px; height:3px; border-radius:50%; background:rgba(255,255,255,.9); opacity:.9; animation:twinkle 2.2s infinite ease-in-out; filter: drop-shadow(0 0 6px rgba(255,255,255,.8));}
+    @keyframes twinkle{0%,100%{transform:scale(.6); opacity:.4} 50%{transform:scale(1.2); opacity:1}}
+
+    .container{
+      min-height:100dvh;
+      display:flex;align-items:center;justify-content:center;
+      padding:24px;
+      position:relative; z-index:1; /* above stars */
+    }
+    .card{
+      width:min(520px, 100%);
+      background:#fff;
+      border-radius:24px;
+      box-shadow: var(--shadow);
+      padding:24px 20px 28px;
+      position:relative;
+      overflow:hidden;
+      text-align:center;
+    }
+    .badge{
+      position:absolute; inset:auto 16px 16px auto; 
+      background:linear-gradient(135deg,var(--pink),var(--purple));
+      color:#fff; padding:8px 12px; border-radius:999px; font-size:12px; letter-spacing:.3px; box-shadow: var(--shadow);
+    }
+    h1{margin:8px 0 4px; font-size:28px; line-height:1.15;}
+    p{margin:0; opacity:.8}
+
+    /* Heart Button */
+    .heart-wrap{margin:22px 0 12px; display:flex; flex-direction:column; align-items:center; gap:14px}
+    .heart{
+      width:120px; height:120px; border:none; background:none; position:relative; cursor:pointer;
+      filter: drop-shadow(0 10px 20px rgba(255,107,154,.35));
+      transition: transform .15s ease;
+    }
+    .heart:active{transform:scale(.96)}
+    .heart svg{width:100%; height:100%}
+    .pulse{position:absolute; inset:0; border-radius:50%; background: radial-gradient(circle, rgba(255,107,154,.25), transparent 60%); animation: pulse 1.6s ease-out infinite}
+    @keyframes pulse{0%{transform:scale(.7); opacity:.7} 100%{transform:scale(1.5); opacity:0}}
+
+    .progress-dots{display:flex; gap:8px}
+    .dot{width:12px;height:12px;border-radius:50%;background:#f1d0dd;transition:all .25s}
+    .dot.on{background:var(--pink)}
+    .hint{font-size:13px; opacity:.75}
+
+    /* Gift Box */
+    .gift-area{display:none; margin-top:4px}
+    .gift{
+      position:relative; width:200px; height:160px; margin:0 auto 10px; transform:translateZ(0);
+    }
+    .box{position:absolute; inset:auto 0 0 0; margin:auto; width:200px; height:120px; background:linear-gradient(#ffd1e1,#ff9bbb); border-radius:12px; box-shadow: var(--shadow)}
+    .ribbon{position:absolute; inset:auto 0 56px 0; margin:auto; width:32px; height:120px; background:linear-gradient(var(--pink), var(--pink-dark)); border-radius:10px}
+    .lid{position:absolute; width:220px; height:46px; left:50%; transform:translateX(-50%); top:24px; background:linear-gradient(#ff9bbb,#ff6b9a); border-radius:14px; box-shadow:0 8px 16px rgba(0,0,0,.12)}
+    .bow{position:absolute; width:72px; height:36px; left:50%; transform:translate(-50%, -10%) rotate(0deg); top:10px}
+    .bow:before,.bow:after{content:""; position:absolute; width:36px; height:36px; border:10px solid var(--gold); border-radius:50%;}
+    .bow:before{left:-40px}
+    .bow:after{right:-40px}
+
+    .open .lid{animation: lift 1s ease forwards}
+    .open .bow{animation: wiggle 1s ease forwards}
+    @keyframes lift{to{transform:translateX(-50%) translateY(-120px) rotate(-6deg); opacity:.95}}
+    @keyframes wiggle{20%{transform:translate(-50%,-10%) rotate(6deg)} 40%{transform:translate(-50%,-100%) rotate(-8deg)} 100%{transform:translate(-50%,-140%) rotate(0deg)}}
+
+    .flowers{position:absolute; left:50%; bottom:76px; transform:translateX(-50%); display:flex; gap:8px; opacity:0}
+    .open .flowers{animation: appear .8s .6s forwards}
+    @keyframes appear{to{opacity:1; transform:translateX(-50%) translateY(-8px)}}
+
+    .flower{width:32px; height:32px}
+
+    /* Message */
+    .message{display:none; margin-top:8px}
+    .type{font-size:18px; line-height:1.5; margin:8px 0 14px}
+    .yesno{display:flex; justify-content:center; gap:12px}
+    button{font:inherit}
+    .btn{padding:12px 18px; border-radius:999px; border:none; cursor:pointer; box-shadow: var(--shadow);}
+    .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple)); color:#fff}
+    .btn-ghost{background:#fff; border:2px solid #eee}
+
+    /* Naughty no button */
+    .no-move{position:relative}
+
+    /* Confetti / petals */
+    .petal{position:fixed; top:-40px; width:14px; height:14px; pointer-events:none; background: radial-gradient(circle at 30% 30%, #fff 0 10%, #ffd1e1 10% 60%, #ff8fb0 60% 100%); border-radius:60% 40% 60% 40%; opacity:.9; animation: fall linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(360deg); opacity:0}}
+
+    /* Balloons */
+    .balloon{position:fixed; bottom:-120px; width:60px; height:80px; border-radius:50% 50% 45% 45%; background:var(--pink); cursor:pointer; animation: floatUp 8s linear forwards; box-shadow: var(--shadow)}
+    .balloon:after{content:""; position:absolute; bottom:-22px; left:50%; width:2px; height:30px; background:#c4c4c4; transform:translateX(-50%)}
+    @keyframes floatUp{to{transform:translateY(-120vh); opacity:0}}
+
+    /* Final screen */
+    .final{display:none;}
+    .final h2{font-size:26px; margin:8px 0}
+    .ring{width:120px; height:120px; border-radius:50%; border:8px solid var(--pink); margin:8px auto; position:relative; box-shadow:var(--shadow)}
+    .ring:before{content:""; position:absolute; left:50%; transform:translate(-50%,-90%); top:0; width:36px; height:30px; background:linear-gradient(#ffe89a,#ffc43a); clip-path: polygon(50% 0, 0 100%, 100% 100%); filter: drop-shadow(0 8px 10px rgba(255,196,58,.5))}
+
+    /* Music toggle */
+    .music-toggle{position:fixed; right:14px; bottom:14px; z-index:2; border:none; border-radius:999px; padding:10px 14px; background:#fff; box-shadow:var(--shadow); font-size:14px; cursor:pointer}
+    .music-toggle span{margin-left:6px}
+
+    /* Footer */
+    .mini{font-size:12px; opacity:.6; margin-top:14px}
+
+    /* Responsive tweaks */
+    @media (max-width: 380px){
+      h1{font-size:24px}
+      .heart{width:100px;height:100px}
+      .gift{transform: scale(.9)}
+    }
+  </style>
+</head>
+<body>
+  <!-- stars background -->
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+    <section class="card" id="card">
+      <span class="badge">For Bella ✨</span>
+      <h1>Hai, Bella 🌷</h1>
+      <p>Ada kejutan dari Najib. Tapi kuncinya harus kamu cari dulu ya 😉</p>
+
+      <div class="heart-wrap" id="gate">
+        <button class="heart" id="heartBtn" aria-label="Tap 5x untuk membuka kejutan">
+          <span class="pulse" aria-hidden="true"></span>
+          <svg viewBox="0 0 512 512" fill="none" aria-hidden="true">
+            <path d="M471 73c-54-46-134-38-179 15l-17 19-17-19C213 35 133 27 79 73 18 125 14 217 73 273l186 174 180-168c69-64 63-168 32-206z" fill="url(#g)"/>
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff6b9a"/>
+                <stop offset="100%" stop-color="#7a5af8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </button>
+        <div class="progress-dots" id="dots"></div>
+        <div class="hint">Tap hati <b>5×</b> biar kebuka 💝</div>
+      </div>
+
+      <div class="gift-area" id="giftArea" aria-live="polite">
+        <div class="gift" id="gift">
+          <div class="lid"></div>
+          <div class="bow"></div>
+          <div class="box"></div>
+          <div class="ribbon"></div>
+          <div class="flowers" id="flowers" aria-hidden="true"></div>
+        </div>
+        <button class="btn btn-primary" id="openBtn">Buka Kotaknya ✨</button>
+      </div>
+
+      <div class="message" id="message">
+        <div class="type" id="typed"></div>
+        <div class="yesno">
+          <button class="btn btn-primary" id="yesBtn">Iyaa, mau 💖</button>
+          <button class="btn btn-ghost no-move" id="noBtn">Enggak 😜</button>
+        </div>
+      </div>
+
+      <div class="final" id="final">
+        <div class="ring"></div>
+        <h2>Yeay! Sekarang kita resmi jadian! 🎉</h2>
+        <p>Najib ❤ Bella — mulai hari ini dan seterusnya.</p>
+        <p class="mini">Tersimpan di halaman ini selamanya (dan di hati juga, sih 😆)</p>
+      </div>
+
+      <p class="mini">Tip: Tambahkan ke Layar Utama biar gampang dibuka dari HP 📱</p>
+    </section>
+  </div>
+
+  <!-- Musik romantis + efek pop balon -->
+  <audio id="bgm" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/08/19/audio_4a15cb8b3e.mp3?filename=romantic-ambient-116199.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="popSfx">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5d8f9e6d9d.mp3?filename=pop-94319.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle musik" style="display:none">🎵<span>Pause</span></button>
+
+  <script>
+    // --- Setup progress dots
+    const dots = document.getElementById('dots');
+    const totalTaps = 5;
+    for(let i=0;i<totalTaps;i++){
+      const d = document.createElement('span');
+      d.className = 'dot';
+      dots.appendChild(d);
+    }
+
+    let count = 0;
+    const heartBtn = document.getElementById('heartBtn');
+    const gate = document.getElementById('gate');
+    const giftArea = document.getElementById('giftArea');
+
+    const setDots = (n)=>{
+      [...dots.children].forEach((el,i)=>{
+        el.classList.toggle('on', i < n);
+      });
+    }
+
+    const vibrate = (ms)=>{
+      if(window.navigator && window.navigator.vibrate){
+        window.navigator.vibrate(ms);
+      }
+    }
+
+    const celebrPetals = (amount=24)=>{
+      for(let i=0;i<amount;i++){
+        const s = document.createElement('span');
+        s.className = 'petal';
+        const left = Math.random()*100; // vw
+        const duration = 3 + Math.random()*3;
+        const delay = Math.random()*0.8;
+        const size = 10 + Math.random()*14;
+        s.style.left = left + 'vw';
+        s.style.animationDuration = duration + 's';
+        s.style.animationDelay = delay + 's';
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+        document.body.appendChild(s);
+        setTimeout(()=> s.remove(), (duration+1)*1000);
+      }
+    }
+
+    heartBtn.addEventListener('click', ()=>{
+      count = Math.min(totalTaps, count+1);
+      setDots(count);
+      vibrate(15);
+      heartBtn.animate([
+        { transform:'scale(1)' },
+        { transform:'scale(1.12)' },
+        { transform:'scale(1)' }
+      ], { duration:180, easing:'ease-out' });
+      if(count === totalTaps){
+        gate.style.display = 'none';
+        giftArea.style.display = 'block';
+        celebrPetals(18);
+        spawnBalloons(6); // 🎈 bonus: balon bisa dipecahin
+      }
+    }, { passive:true });
+
+    // --- Gift open animation
+    const gift = document.getElementById('gift');
+    const openBtn = document.getElementById('openBtn');
+    const flowers = document.getElementById('flowers');
+    const message = document.getElementById('message');
+
+    const bgm = document.getElementById('bgm');
+    const musicToggle = document.getElementById('musicToggle');
+
+    const flowerSVG = (c)=>`<svg class="flower" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="6" fill="#ffcf33" />
+      <g fill="${c}">
+        <circle cx="32" cy="12" r="10"/>
+        <circle cx="50" cy="22" r="10"/>
+        <circle cx="50" cy="42" r="10"/>
+        <circle cx="32" cy="52" r="10"/>
+        <circle cx="14" cy="42" r="10"/>
+        <circle cx="14" cy="22" r="10"/>
+      </g>
+    </svg>`;
+
+    openBtn.addEventListener('click', ()=>{
+      gift.classList.add('open');
+      celebrPetals(36);
+      // add flowers
+      flowers.innerHTML = flowerSVG('#ff6b9a') + flowerSVG('#8b7cfb') + flowerSVG('#ffa3c4');
+      
+      // 🎶 Putar musik romantis saat box dibuka
+      bgm.volume = 0.7;
+      bgm.play().catch(()=>{});
+      musicToggle.style.display = 'inline-flex';
+      musicToggle.querySelector('span').textContent = 'Pause';
+
+      setTimeout(()=>{
+        message.style.display = 'block';
+        typeText("Bella sayang, mau nggak jadi hubungan pasangan prosesku ? Aku janji bakal setia sama kamu, bikin kamu ketawa tiap hari, dan nemenin kamu selalu. 💖", document.getElementById('typed'));
+      }, 950);
+      openBtn.disabled = true;
+      openBtn.textContent = 'Dibuka!';
+    });
+
+    // Toggle musik
+    musicToggle.addEventListener('click', ()=>{
+      if(bgm.paused){ bgm.play(); musicToggle.querySelector('span').textContent = 'Pause'; }
+      else { bgm.pause(); musicToggle.querySelector('span').textContent = 'Play'; }
+    });
+
+    // --- Typewriter
+    function typeText(text, el, speed=22){
+      el.textContent = '';
+      let i = 0;
+      const timer = setInterval(()=>{
+        el.textContent += text.charAt(i);
+        i++;
+        if(i>=text.length){clearInterval(timer)}
+      }, speed);
+    }
+
+    // --- Yes / No logic
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const final = document.getElementById('final');
+
+    yesBtn.addEventListener('click', ()=>{
+      celebrPetals(60);
+      document.getElementById('card').scrollTo({ top: 0, behavior:'smooth' });
+      message.style.display = 'none';
+      giftArea.style.display = 'none';
+      final.style.display = 'block';
+      vibrate([30,40,30]);
+    });
+
+    const randomIn = (min,max)=> Math.floor(Math.random()*(max-min+1))+min;
+
+    function dodgeNoBtn(){
+      const parent = noBtn.parentElement.getBoundingClientRect();
+      const safePad = 8;
+      const x = randomIn(safePad, parent.width - noBtn.offsetWidth - safePad);
+      const y = randomIn(safePad, 40);
+      noBtn.style.transform = `translate(${x}px, ${-y}px)`;
+    }
+
+    noBtn.addEventListener('mouseenter', dodgeNoBtn);
+    noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); dodgeNoBtn(); }, {passive:false});
+    noBtn.addEventListener('click', dodgeNoBtn);
+
+    // Accessibility: allow keyboard unlock (for desktop testing)
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Enter' && gate.style.display!=='none'){ heartBtn.click(); }
+    });
+
+    // --- Stars background generator
+    const stars = document.getElementById('stars');
+    function createStars(n=36){
+      for(let i=0;i<n;i++){
+        const s=document.createElement('span');
+        s.className='star';
+        s.style.left=Math.random()*100+'%';
+        s.style.top=Math.random()*100+'%';
+        s.style.animationDelay=(Math.random()*2)+'s';
+        s.style.transform=`scale(${0.6+Math.random()*1.4})`;
+        stars.appendChild(s);
+      }
+    }
+    createStars(42);
+
+    // --- Balloons
+    const popSfx = document.getElementById('popSfx');
+    function spawnBalloons(n=5){
+      for(let i=0;i<n;i++){
+        const b=document.createElement('div');
+        b.className='balloon';
+        b.style.left=(10+Math.random()*80)+'vw';
+        b.style.background=`hsl(${Math.floor(Math.random()*360)},80%,70%)`;
+        document.body.appendChild(b);
+        b.addEventListener('click',()=>{ popBalloon(b); });
+        setTimeout(()=> b.remove(), 8200);
+      }
+    }
+    function popBalloon(b){
+      celebrPetals(14);
+      try{ popSfx.currentTime=0; popSfx.play(); }catch(e){}
+      b.remove();
+    }
+
+    // Personalization helper (change names quickly)
+    document.title = 'Najib ❤ Bella — Special Page';
+  </script>
+</body>
+</html>
